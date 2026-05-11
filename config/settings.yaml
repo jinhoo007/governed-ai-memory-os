@@ -1,0 +1,28 @@
+model_profiles:
+  LITE:
+    primary_model: "phi3:mini"
+    embedding_model: "all-minilm"
+    context_window: 4096
+    quantization: "Q4_K_M"
+  PRO:
+    primary_model: "llama3"
+    embedding_model: "nomic-embed-text"
+    context_window: 8192
+    quantization: "Q8_0"
+  ENTERPRISE:
+    primary_model: "mixtral"
+    embedding_model: "text-embedding-3-large"
+    context_window: 32768
+    quantization: "None"
+
+governance:
+  blocked_patterns:
+    - "(?i)password"
+    - "(?i)secret_key"
+    - "(?i)private_key"
+    - "(?i)social security number"
+    - "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+  required_alignment:
+    - "helpful"
+    - "safe"
+    - "factual"

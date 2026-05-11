@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - CHROMA_DB_PATH=/app/data/chroma
+      - SQLITE_DB_PATH=/app/data/episodic.db
+    depends_on:
+      - redis
+      - chromadb
+
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
+
+  chromadb:
+    image: "chromadb/chroma:latest"
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data/chroma_storage:/chroma/chroma
+
+networks:
+  default:
+    name: ai_os_network
